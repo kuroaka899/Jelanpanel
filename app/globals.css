@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-outfit), "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-space), "Space Grotesk", var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@keyframes myjt-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(228, 228, 231, 0.78);
+}
+
+.dark .skeleton-shimmer {
+  background-color: rgba(39, 39, 42, 0.72);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  animation: myjt-shimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.085) 50%,
+    transparent 100%
+  );
+}
+
+.myjt-swal-popup {
+  border-radius: 1rem !important;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif !important;
+  border: 1px solid #e4e4e7 !important;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.18) !important;
+}
+
+.dark .myjt-swal-popup {
+  background: #141920 !important;
+  color: #f4f4f5 !important;
+  border-color: #2c3746 !important;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6) !important;
+}
+
+.myjt-swal-title {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.myjt-swal-html {
+  font-size: 0.8rem !important;
+  line-height: 1.45 !important;
+  color: #52525b !important;
+}
+
+.dark .myjt-swal-html {
+  color: #a1a1aa !important;
+}
+
+.myjt-swal-toast {
+  border-radius: 0.55rem !important;
+  border: 1px solid #e4e4e7 !important;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.16) !important;
+  padding: 0.65rem 0.9rem !important;
+  max-width: 360px !important;
+}
+
+.myjt-swal-toast .myjt-swal-title {
+  font-size: 0.85rem !important;
+}
+
+.myjt-swal-toast .myjt-swal-html {
+  font-size: 0.75rem !important;
+  margin-top: 0.15rem !important;
+}
+
+.dark .myjt-swal-toast {
+  background: #1b222c !important;
+  color: #f4f4f5 !important;
+  border-color: #344050 !important;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.45);
+  }
+}
+
+/* ---------- Clean aesthetic & motion ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html:not(.dark) body {
+  background-image:
+    radial-gradient(900px 420px at 100% -8%, rgba(99, 102, 241, 0.06), transparent 70%),
+    radial-gradient(700px 360px at -5% 0%, rgba(14, 165, 233, 0.05), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+@keyframes myjt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes myjt-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes myjt-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes myjt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+header {
+  animation: myjt-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+main > * {
+  animation: myjt-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+main > *:nth-child(2) { animation-delay: 0.06s; }
+main > *:nth-child(3) { animation-delay: 0.12s; }
+main > *:nth-child(4) { animation-delay: 0.18s; }
+main > *:nth-child(n + 5) { animation-delay: 0.24s; }
+
+main .grid > * {
+  animation: myjt-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+main .grid > *:nth-child(1) { animation-delay: 0.08s; }
+main .grid > *:nth-child(2) { animation-delay: 0.14s; }
+main .grid > *:nth-child(3) { animation-delay: 0.2s; }
+main .grid > *:nth-child(4) { animation-delay: 0.26s; }
+main .grid > *:nth-child(n + 5) { animation-delay: 0.32s; }
+
+.fixed.inset-0.z-50 {
+  animation: myjt-fade 0.2s ease-out backwards;
+}
+
+.fixed.inset-0.z-50 > * {
+  animation: myjt-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+  transition-property: color, background-color, border-color, opacity, box-shadow, scale;
+  transition-duration: 0.18s;
+}
+
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.28);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- MYJT brand ---------- */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+h1, h2 {
+  letter-spacing: -0.025em;
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(100deg, #7c3aed 0%, #a78bfa 55%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .brand-gradient-text {
+  background-image: linear-gradient(100deg, #a78bfa 0%, #c4b5fd 55%, #f5f3ff 100%);
+}
+
+.myjt-glow {
+  background-image:
+    radial-gradient(600px 300px at 50% -10%, rgba(124, 58, 237, 0.22), transparent 70%),
+    radial-gradient(420px 260px at 100% 100%, rgba(91, 33, 182, 0.18), transparent 70%);
+}
+
+/* ---------- Upload ring animation ---------- */
+@keyframes myjt-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes myjt-ring-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.myjt-ring-spin {
+  transform-origin: 50% 50%;
+  animation: myjt-ring-spin 2.4s linear infinite;
+}
+
+.myjt-ring-pulse {
+  animation: myjt-ring-pulse 1.4s ease-in-out infinite;
+}
